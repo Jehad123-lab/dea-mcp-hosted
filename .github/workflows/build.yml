@@ -98,9 +98,9 @@ jobs:
         with:
           node-version: 24
 
-      - name: Verify the deployed public endpoint
+      - name: Verify the deployed public endpoint (Vercel)
         env:
-          DEA_URL: ${{ vars.DEA_URL || 'https://dea-mcp-hosted.netlify.app' }}
+          DEA_URL: ${{ vars.DEA_URL || 'https://dea-mcp-hosted.vercel.app' }}
           DEA_HTTP_TOKEN: ${{ secrets.DEA_HTTP_TOKEN }}
           EXPECT_BUILD: ${{ needs.build.outputs.build }}
         run: node scripts/verify-public.mjs
