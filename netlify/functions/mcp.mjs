@@ -1,6 +1,6 @@
 /* DEA MCP hosted bundle (Netlify Functions v2) — built from Jehad123-lab/dea by .github/workflows/build.yml. Do not edit by hand. */
 import { createRequire as __deaCreateRequire } from 'node:module';
-const require = __deaCreateRequire(import.meta.url);
+const require = __deaCreateRequire(typeof __filename === 'string' ? __filename : import.meta.url);
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
