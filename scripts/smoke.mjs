@@ -129,6 +129,21 @@ try {
   const callOut = (callResult?.content ?? []).map((c) => c.text).join('\n');
   check('tools/call list_runs', callRes.status === 200 && !!callMsg?.result && callResult?.isError !== true, callOut.slice(0, 200).replace(/\s+/g, ' '));
 
+  // the Netlify Functions v2 bundle (ESM, Web Request/Response signature)
+  const { pathToFileURL } = await import('node:url');
+  const netlifyMod = await import(pathToFileURL(resolve(root, 'netlify/functions/mcp.mjs')).href);
+  const netlify = netlifyMod.default;
+  if (typeof netlify !== 'function') throw new Error('netlify/functions/mcp.mjs did not export a default function');
+  const nh = await netlify(new Request('http://localhost/health'));
+  const nhJson = await nh.json();
+  check('netlify: GET /health 200', nh.status === 200 && nhJson.ok === true && nhJson.tools === 26, JSON.stringify(nhJson));
+  const nUnauth = await netlify(new Request('http://localhost/mcp', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: JSON.stringify(initBody) }));
+  check('netlify: POST /mcp without token is 401', nUnauth.status === 401);
+  const nInit = await netlify(new Request('http://localhost/mcp', { method: 'POST', headers: authHeaders, body: JSON.stringify(initBody) }));
+  const nInitText = await nInit.text();
+  const nInitResult = rpcMessages(nInitText).find((m) => m.id === 1)?.result;
+  check('netlify: initialize 200 names dea', nInit.status === 200 && nInitResult?.serverInfo?.name === 'dea', nInitText.slice(0, 160).replace(/\s+/g, ' '));
+
   const failed = results.filter((r) => !r.ok);
   if (existsSync(resolve(root, 'build-info.json'))) {
     const info = JSON.parse(readFileSync(resolve(root, 'build-info.json'), 'utf8'));
