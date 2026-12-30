@@ -35871,9 +35871,9 @@ var require_lib5 = __commonJS({
           this.checkIdentifier(node2.id, 1024);
         }
         if (this.eat(16)) {
-          const inner = this.startNode();
-          this.tsParseModuleOrNamespaceDeclaration(inner, true);
-          node2.body = inner;
+          const inner2 = this.startNode();
+          this.tsParseModuleOrNamespaceDeclaration(inner2, true);
+          node2.body = inner2;
         } else {
           this.scope.enter(1024);
           this.prodParam.enter(0);
@@ -99124,9 +99124,9 @@ function getUnitSquareBounds(transform2) {
     height: Math.max(...ys2) - minY
   };
 }
-function multiplyMatrices(outer, inner) {
+function multiplyMatrices(outer, inner2) {
   const [a2, b2, c3, d2, e6, f4] = outer;
-  const [a22, b22, c22, d22, e22, f22] = Array.from(inner);
+  const [a22, b22, c22, d22, e22, f22] = Array.from(inner2);
   return [
     a2 * a22 + c3 * b22,
     b2 * a22 + d2 * b22,
@@ -99507,12 +99507,27 @@ var init_dist = __esm({
   }
 });
 
+// lc-stub:lightningcss
+var lightningcss_exports = {};
+__export(lightningcss_exports, {
+  default: () => lightningcss_default
+});
+var lightningcss_default;
+var init_lightningcss = __esm({
+  "lc-stub:lightningcss"() {
+    lightningcss_default = {};
+  }
+});
+
 // src/entry.ts
 var entry_exports = {};
 __export(entry_exports, {
   default: () => handler
 });
 module.exports = __toCommonJS(entry_exports);
+
+// src/hosted.ts
+var import_node_crypto21 = require("node:crypto");
 
 // dea-src/packages/mcp/src/serverless.ts
 var import_node_crypto20 = require("node:crypto");
@@ -102936,8 +102951,8 @@ var $ZodLazy = /* @__PURE__ */ $constructor("$ZodLazy", (inst, def) => {
   defineLazyInternal(inst, "optin", (zod) => zod.innerType?._zod?.optin ?? void 0);
   defineLazyInternal(inst, "optout", (zod) => zod.innerType?._zod?.optout ?? void 0);
   inst._zod.parse = (payload, ctx) => {
-    const inner = inst._zod.innerType;
-    return inner._zod.run(payload, ctx);
+    const inner2 = inst._zod.innerType;
+    return inner2._zod.run(payload, ctx);
   };
 });
 var $ZodCustom = /* @__PURE__ */ $constructor("$ZodCustom", (inst, def) => {
@@ -103078,8 +103093,8 @@ function isRecursive(inst, stack, resolve8) {
       break;
     // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
     case "lazy": {
-      const inner = def._cachedInner ?? (resolve8 ? inst._zod.innerType : void 0);
-      merge2(inner ? isRecursive(inner, stack, false) : ASSUMED);
+      const inner2 = def._cachedInner ?? (resolve8 ? inst._zod.innerType : void 0);
+      merge2(inner2 ? isRecursive(inner2, stack, false) : ASSUMED);
       break;
     }
     // a leaf by choice: `parts` are regex fragments, not data positions
@@ -105080,13 +105095,13 @@ var recordProcessor = (schema, ctx, _json, params) => {
 };
 var nullableProcessor = (schema, ctx, json3, params) => {
   const def = schema._zod.def;
-  const inner = processSchema(def.innerType, ctx, params);
+  const inner2 = processSchema(def.innerType, ctx, params);
   const seen = ctx.seen.get(schema);
   if (ctx.target === "openapi-3.0") {
     seen.ref = def.innerType;
     json3.nullable = true;
   } else {
-    json3.anyOf = [inner, { type: "null" }];
+    json3.anyOf = [inner2, { type: "null" }];
   }
 };
 var nonoptionalProcessor = (schema, ctx, _json, params) => {
@@ -122633,7 +122648,7 @@ function createMcpHandler(factory, options = {}) {
     reportError(/* @__PURE__ */ new Error(`Rejected 2025-era request on a modern-only endpoint (${strict.cell}): ${strict.message}`));
     return rejectionResponse(strict, echoableRequestId(parsedBody));
   }
-  async function handle2(request, requestOptions) {
+  async function handle(request, requestOptions) {
     const authInfo = requestOptions?.authInfo;
     if (request.method.toUpperCase() === "POST" && !isJsonContentType(request.headers.get("content-type"))) {
       reportError(/* @__PURE__ */ new Error("Unsupported Media Type: Content-Type must be application/json"));
@@ -122665,7 +122680,7 @@ function createMcpHandler(factory, options = {}) {
   const fetchFace = async (request, requestOptions) => {
     if (closed) throw new Error("This MCP handler has been closed");
     try {
-      return await handle2(request, requestOptions);
+      return await handle(request, requestOptions);
     } catch (error2) {
       reportError(toError(error2));
       return internalServerErrorResponse(echoableRequestId(requestOptions?.parsedBody));
@@ -126267,19 +126282,19 @@ var XmlPlist = class {
     if (this.text[this.i] !== "<") return null;
     const end = this.text.indexOf(">", this.i);
     if (end < 0) return null;
-    let inner = this.text.slice(this.i + 1, end).trim();
+    let inner2 = this.text.slice(this.i + 1, end).trim();
     this.i = end + 1;
     let closing = false;
     let selfClosing = false;
-    if (inner.startsWith("/")) {
+    if (inner2.startsWith("/")) {
       closing = true;
-      inner = inner.slice(1).trim();
+      inner2 = inner2.slice(1).trim();
     }
-    if (inner.endsWith("/")) {
+    if (inner2.endsWith("/")) {
       selfClosing = true;
-      inner = inner.slice(0, -1).trim();
+      inner2 = inner2.slice(0, -1).trim();
     }
-    const name = inner.split(/\s+/)[0] ?? "";
+    const name = inner2.split(/\s+/)[0] ?? "";
     return { name, closing, selfClosing };
   }
   /** Text up to the closing tag of `name` (cursor left after that tag). */
@@ -164255,13 +164270,13 @@ function walkScoped(root, shadowed, enter) {
     const replaced = enter(node2, parent, key2, shadow2);
     if (replaced) return replaced;
     if (isFunctionNode(node2)) {
-      const inner = new Set(shadow2);
-      if (node2.id?.name) inner.add(String(node2.id.name));
+      const inner2 = new Set(shadow2);
+      if (node2.id?.name) inner2.add(String(node2.id.name));
       const params = node2.params ?? [];
-      for (const p6 of params) patternNames(p6, inner);
-      collectVarNames(node2.body, inner);
-      for (let i2 = 0; i2 < params.length; i2++) params[i2] = visit(params[i2], node2, "params", inner);
-      if (node2.body) node2.body = visit(node2.body, node2, "body", inner);
+      for (const p6 of params) patternNames(p6, inner2);
+      collectVarNames(node2.body, inner2);
+      for (let i2 = 0; i2 < params.length; i2++) params[i2] = visit(params[i2], node2, "params", inner2);
+      if (node2.body) node2.body = visit(node2.body, node2, "body", inner2);
       return node2;
     }
     if (node2.type === "BlockStatement") {
@@ -164272,28 +164287,28 @@ function walkScoped(root, shadowed, enter) {
       return node2;
     }
     if (node2.type === "CatchClause") {
-      const inner = new Set(shadow2);
-      patternNames(node2.param, inner);
-      if (node2.body) node2.body = visit(node2.body, node2, "body", inner);
+      const inner2 = new Set(shadow2);
+      patternNames(node2.param, inner2);
+      if (node2.body) node2.body = visit(node2.body, node2, "body", inner2);
       return node2;
     }
     if (node2.type === "ForStatement") {
-      const inner = new Set(shadow2);
-      if (node2.init?.type === "VariableDeclaration") for (const d2 of node2.init.declarations ?? []) patternNames(d2.id, inner);
+      const inner2 = new Set(shadow2);
+      if (node2.init?.type === "VariableDeclaration") for (const d2 of node2.init.declarations ?? []) patternNames(d2.id, inner2);
       for (const k5 of childKeys(node2)) {
         const v2 = node2[k5];
         if (Array.isArray(v2)) {
-          for (let i2 = 0; i2 < v2.length; i2++) if (v2[i2] && typeof v2[i2].type === "string") v2[i2] = visit(v2[i2], node2, k5, inner);
-        } else if (v2 && typeof v2.type === "string") node2[k5] = visit(v2, node2, k5, inner);
+          for (let i2 = 0; i2 < v2.length; i2++) if (v2[i2] && typeof v2[i2].type === "string") v2[i2] = visit(v2[i2], node2, k5, inner2);
+        } else if (v2 && typeof v2.type === "string") node2[k5] = visit(v2, node2, k5, inner2);
       }
       return node2;
     }
     if (node2.type === "ForInStatement" || node2.type === "ForOfStatement") {
-      const inner = new Set(shadow2);
-      if (node2.left?.type === "VariableDeclaration") for (const d2 of node2.left.declarations ?? []) patternNames(d2.id, inner);
+      const inner2 = new Set(shadow2);
+      if (node2.left?.type === "VariableDeclaration") for (const d2 of node2.left.declarations ?? []) patternNames(d2.id, inner2);
       for (const k5 of childKeys(node2)) {
         const v2 = node2[k5];
-        const scope = k5 === "right" ? shadow2 : inner;
+        const scope = k5 === "right" ? shadow2 : inner2;
         if (Array.isArray(v2)) {
           for (let i2 = 0; i2 < v2.length; i2++) if (v2[i2] && typeof v2[i2].type === "string") v2[i2] = visit(v2[i2], node2, k5, scope);
         } else if (v2 && typeof v2.type === "string") node2[k5] = visit(v2, node2, k5, scope);
@@ -164301,13 +164316,13 @@ function walkScoped(root, shadowed, enter) {
       return node2;
     }
     if (node2.type === "SwitchStatement") {
-      const inner = new Set(shadow2);
-      for (const c3 of node2.cases ?? []) collectLexicalNames(c3.consequent, inner);
+      const inner2 = new Set(shadow2);
+      for (const c3 of node2.cases ?? []) collectLexicalNames(c3.consequent, inner2);
       if (node2.discriminant) node2.discriminant = visit(node2.discriminant, node2, "discriminant", shadow2);
       for (const c3 of node2.cases ?? []) {
-        if (c3.test) c3.test = visit(c3.test, c3, "test", inner);
+        if (c3.test) c3.test = visit(c3.test, c3, "test", inner2);
         const cons = c3.consequent ?? [];
-        for (let i2 = 0; i2 < cons.length; i2++) if (cons[i2] && typeof cons[i2].type === "string") cons[i2] = visit(cons[i2], c3, "consequent", inner);
+        for (let i2 = 0; i2 < cons.length; i2++) if (cons[i2] && typeof cons[i2].type === "string") cons[i2] = visit(cons[i2], c3, "consequent", inner2);
       }
       return node2;
     }
@@ -165361,10 +165376,10 @@ function rewriteBindingPattern(pattern, esb, shadow2, inFunction) {
   return pattern;
 }
 function rewriteBlock(block, esb, shadow2, inFunction) {
-  const inner = new Set(shadow2);
-  collectLexicalNames(block.body, inner);
+  const inner2 = new Set(shadow2);
+  collectLexicalNames(block.body, inner2);
   const body = block.body ?? [];
-  for (let i2 = 0; i2 < body.length; i2++) body[i2] = rewriteScopeRefs(body[i2], esb, inner, inFunction, block, "body");
+  for (let i2 = 0; i2 < body.length; i2++) body[i2] = rewriteScopeRefs(body[i2], esb, inner2, inFunction, block, "body");
   return block;
 }
 function rewriteScopeRefs(node2, esb, shadow2, inFunction, parent, key2) {
@@ -165419,32 +165434,32 @@ function rewriteScopeRefs(node2, esb, shadow2, inFunction, parent, key2) {
     return node2;
   }
   if (node2.type === "FunctionDeclaration" || node2.type === "FunctionExpression" || node2.type === "ArrowFunctionExpression") {
-    const inner = new Set(shadow2);
-    if (node2.type !== "ArrowFunctionExpression" && node2.id?.name) inner.add(String(node2.id.name));
-    for (const p6 of node2.params ?? []) patternNames(p6, inner);
-    if (node2.body?.type === "BlockStatement") collectVarNames(node2.body, inner);
+    const inner2 = new Set(shadow2);
+    if (node2.type !== "ArrowFunctionExpression" && node2.id?.name) inner2.add(String(node2.id.name));
+    for (const p6 of node2.params ?? []) patternNames(p6, inner2);
+    if (node2.body?.type === "BlockStatement") collectVarNames(node2.body, inner2);
     const innerFn = inFunction || node2.type !== "ArrowFunctionExpression";
     const params = node2.params ?? [];
-    for (let i2 = 0; i2 < params.length; i2++) params[i2] = rewriteBindingPattern(params[i2], esb, inner, innerFn);
-    if (node2.body?.type === "BlockStatement") node2.body = rewriteBlock(node2.body, esb, inner, innerFn);
-    else if (node2.body) node2.body = rewriteScopeRefs(node2.body, esb, inner, innerFn, node2, "body");
+    for (let i2 = 0; i2 < params.length; i2++) params[i2] = rewriteBindingPattern(params[i2], esb, inner2, innerFn);
+    if (node2.body?.type === "BlockStatement") node2.body = rewriteBlock(node2.body, esb, inner2, innerFn);
+    else if (node2.body) node2.body = rewriteScopeRefs(node2.body, esb, inner2, innerFn, node2, "body");
     return node2;
   }
   if (node2.type === "ObjectMethod" || node2.type === "ClassMethod" || node2.type === "ClassPrivateMethod") {
     if (node2.computed && node2.key) node2.key = rewriteScopeRefs(node2.key, esb, shadow2, inFunction, node2, "key");
-    const inner = new Set(shadow2);
-    for (const p6 of node2.params ?? []) patternNames(p6, inner);
-    if (node2.body?.type === "BlockStatement") collectVarNames(node2.body, inner);
+    const inner2 = new Set(shadow2);
+    for (const p6 of node2.params ?? []) patternNames(p6, inner2);
+    if (node2.body?.type === "BlockStatement") collectVarNames(node2.body, inner2);
     const params = node2.params ?? [];
-    for (let i2 = 0; i2 < params.length; i2++) params[i2] = rewriteBindingPattern(params[i2], esb, inner, true);
-    if (node2.body?.type === "BlockStatement") node2.body = rewriteBlock(node2.body, esb, inner, true);
+    for (let i2 = 0; i2 < params.length; i2++) params[i2] = rewriteBindingPattern(params[i2], esb, inner2, true);
+    if (node2.body?.type === "BlockStatement") node2.body = rewriteBlock(node2.body, esb, inner2, true);
     return node2;
   }
   if (node2.type === "BlockStatement") return rewriteBlock(node2, esb, shadow2, inFunction);
   if (node2.type === "CatchClause") {
-    const inner = new Set(shadow2);
-    patternNames(node2.param, inner);
-    if (node2.body) node2.body = rewriteBlock(node2.body, esb, inner, inFunction);
+    const inner2 = new Set(shadow2);
+    patternNames(node2.param, inner2);
+    if (node2.body) node2.body = rewriteBlock(node2.body, esb, inner2, inFunction);
     return node2;
   }
   if (node2.type === "VariableDeclarator") {
@@ -165453,27 +165468,27 @@ function rewriteScopeRefs(node2, esb, shadow2, inFunction, parent, key2) {
     return node2;
   }
   if (node2.type === "ForStatement") {
-    const inner = new Set(shadow2);
-    if (node2.init?.type === "VariableDeclaration") for (const d2 of node2.init.declarations ?? []) patternNames(d2.id, inner);
-    for (const k5 of ["init", "test", "update", "body"]) if (node2[k5]) node2[k5] = rewriteScopeRefs(node2[k5], esb, inner, inFunction, node2, k5);
+    const inner2 = new Set(shadow2);
+    if (node2.init?.type === "VariableDeclaration") for (const d2 of node2.init.declarations ?? []) patternNames(d2.id, inner2);
+    for (const k5 of ["init", "test", "update", "body"]) if (node2[k5]) node2[k5] = rewriteScopeRefs(node2[k5], esb, inner2, inFunction, node2, k5);
     return node2;
   }
   if (node2.type === "ForInStatement" || node2.type === "ForOfStatement") {
-    const inner = new Set(shadow2);
-    if (node2.left?.type === "VariableDeclaration") for (const d2 of node2.left.declarations ?? []) patternNames(d2.id, inner);
-    if (node2.left) node2.left = rewriteScopeRefs(node2.left, esb, inner, inFunction, node2, "left");
+    const inner2 = new Set(shadow2);
+    if (node2.left?.type === "VariableDeclaration") for (const d2 of node2.left.declarations ?? []) patternNames(d2.id, inner2);
+    if (node2.left) node2.left = rewriteScopeRefs(node2.left, esb, inner2, inFunction, node2, "left");
     if (node2.right) node2.right = rewriteScopeRefs(node2.right, esb, shadow2, inFunction, node2, "right");
-    if (node2.body) node2.body = rewriteScopeRefs(node2.body, esb, inner, inFunction, node2, "body");
+    if (node2.body) node2.body = rewriteScopeRefs(node2.body, esb, inner2, inFunction, node2, "body");
     return node2;
   }
   if (node2.type === "SwitchStatement") {
     if (node2.discriminant) node2.discriminant = rewriteScopeRefs(node2.discriminant, esb, shadow2, inFunction, node2, "discriminant");
-    const inner = new Set(shadow2);
-    for (const c3 of node2.cases ?? []) collectLexicalNames(c3.consequent, inner);
+    const inner2 = new Set(shadow2);
+    for (const c3 of node2.cases ?? []) collectLexicalNames(c3.consequent, inner2);
     for (const c3 of node2.cases ?? []) {
-      if (c3.test) c3.test = rewriteScopeRefs(c3.test, esb, inner, inFunction, c3, "test");
+      if (c3.test) c3.test = rewriteScopeRefs(c3.test, esb, inner2, inFunction, c3, "test");
       const cons = c3.consequent ?? [];
-      for (let i2 = 0; i2 < cons.length; i2++) cons[i2] = rewriteScopeRefs(cons[i2], esb, inner, inFunction, c3, "consequent");
+      for (let i2 = 0; i2 < cons.length; i2++) cons[i2] = rewriteScopeRefs(cons[i2], esb, inner2, inFunction, c3, "consequent");
     }
     return node2;
   }
@@ -167469,10 +167484,10 @@ function esbuildHelpers(ast, text4) {
       if ((d2.init.params ?? []).length !== 2) continue;
       const innerFn = d2.init.body;
       if (!innerFn || innerFn.type !== "ArrowFunctionExpression" || (innerFn.params ?? []).length) continue;
-      const inner = text4.slice(innerFn.start ?? 0, innerFn.end ?? 0).replace(/\s+/g, "");
-      if (!inner || inner.length > 160) continue;
-      if (/\{exports:\{\}\}/.test(inner) && /\.exports\b/.test(inner)) helpers.set(String(d2.id.name), "cjs");
-      else if (/=[a-zA-Z_$][\w$]*\([a-zA-Z_$][\w$]*=0\)/.test(inner) || /=\d\)/.test(inner) && inner.includes("&&")) helpers.set(String(d2.id.name), "esm");
+      const inner2 = text4.slice(innerFn.start ?? 0, innerFn.end ?? 0).replace(/\s+/g, "");
+      if (!inner2 || inner2.length > 160) continue;
+      if (/\{exports:\{\}\}/.test(inner2) && /\.exports\b/.test(inner2)) helpers.set(String(d2.id.name), "cjs");
+      else if (/=[a-zA-Z_$][\w$]*\([a-zA-Z_$][\w$]*=0\)/.test(inner2) || /=\d\)/.test(inner2) && inner2.includes("&&")) helpers.set(String(d2.id.name), "esm");
     }
   }
   return helpers.size ? helpers : null;
@@ -168308,12 +168323,12 @@ function analyzeStatement(root, topNames, statementIsDeclaration) {
     else if (p6.type === "MemberExpression") visit(p6, null, null, /* @__PURE__ */ new Set(), true);
   };
   const visitFunction = (node2, bound) => {
-    const inner = new Set(bound);
-    if (node2.id?.name) inner.add(String(node2.id.name));
-    for (const p6 of node2.params ?? []) patternNames3(p6, inner);
-    collectVarNames2(node2.body, inner);
-    for (const p6 of node2.params ?? []) visitPatternDefaults(p6, inner, false);
-    if (node2.body) visit(node2.body, node2, "body", inner, false);
+    const inner2 = new Set(bound);
+    if (node2.id?.name) inner2.add(String(node2.id.name));
+    for (const p6 of node2.params ?? []) patternNames3(p6, inner2);
+    collectVarNames2(node2.body, inner2);
+    for (const p6 of node2.params ?? []) visitPatternDefaults(p6, inner2, false);
+    if (node2.body) visit(node2.body, node2, "body", inner2, false);
   };
   const visitClass = (node2, bound, eager) => {
     if (node2.superClass) visit(node2.superClass, node2, "superClass", bound, eager);
@@ -168330,9 +168345,9 @@ function analyzeStatement(root, topNames, statementIsDeclaration) {
         if (el.computed && el.key) visit(el.key, el, "key", bound, eager);
         if (el.value) visit(el.value, el, "value", bound, eager && Boolean(el.static));
       } else if (el.type === "StaticBlock") {
-        const inner = new Set(bound);
-        collectLexicalNames2(el.body, inner);
-        for (const s2 of el.body ?? []) visit(s2, el, "body", inner, eager);
+        const inner2 = new Set(bound);
+        collectLexicalNames2(el.body, inner2);
+        for (const s2 of el.body ?? []) visit(s2, el, "body", inner2, eager);
       }
     }
   };
@@ -168364,41 +168379,41 @@ function analyzeStatement(root, topNames, statementIsDeclaration) {
         return;
       }
       case "CatchClause": {
-        const inner = new Set(bound);
-        patternNames3(node2.param, inner);
-        if (node2.body) visit(node2.body, node2, "body", inner, eager);
+        const inner2 = new Set(bound);
+        patternNames3(node2.param, inner2);
+        if (node2.body) visit(node2.body, node2, "body", inner2, eager);
         return;
       }
       case "ForStatement": {
-        const inner = new Set(bound);
-        if (node2.init?.type === "VariableDeclaration") for (const d2 of node2.init.declarations ?? []) patternNames3(d2.id, inner);
+        const inner2 = new Set(bound);
+        if (node2.init?.type === "VariableDeclaration") for (const d2 of node2.init.declarations ?? []) patternNames3(d2.id, inner2);
         for (const k5 of childKeys2(node2)) {
           const v2 = node2[k5];
           if (Array.isArray(v2)) {
-            for (let i2 = 0; i2 < v2.length; i2++) if (v2[i2] && typeof v2[i2].type === "string") visit(v2[i2], node2, k5, inner, eager);
-          } else if (v2 && typeof v2.type === "string") visit(v2, node2, k5, inner, eager);
+            for (let i2 = 0; i2 < v2.length; i2++) if (v2[i2] && typeof v2[i2].type === "string") visit(v2[i2], node2, k5, inner2, eager);
+          } else if (v2 && typeof v2.type === "string") visit(v2, node2, k5, inner2, eager);
         }
         return;
       }
       case "ForInStatement":
       case "ForOfStatement": {
-        const inner = new Set(bound);
+        const inner2 = new Set(bound);
         if (node2.left?.type === "VariableDeclaration") {
-          for (const d2 of node2.left.declarations ?? []) patternNames3(d2.id, inner);
+          for (const d2 of node2.left.declarations ?? []) patternNames3(d2.id, inner2);
         } else if (node2.left) {
           writePattern(node2.left);
         }
         visit(node2.right, node2, "right", bound, eager);
-        visit(node2.body, node2, "body", inner, eager);
+        visit(node2.body, node2, "body", inner2, eager);
         return;
       }
       case "SwitchStatement": {
-        const inner = new Set(bound);
-        for (const c3 of node2.cases ?? []) collectLexicalNames2(c3.consequent, inner);
+        const inner2 = new Set(bound);
+        for (const c3 of node2.cases ?? []) collectLexicalNames2(c3.consequent, inner2);
         if (node2.discriminant) visit(node2.discriminant, node2, "discriminant", bound, eager);
         for (const c3 of node2.cases ?? []) {
-          if (c3.test) visit(c3.test, c3, "test", inner, eager);
-          for (const s2 of c3.consequent ?? []) visit(s2, c3, "consequent", inner, eager);
+          if (c3.test) visit(c3.test, c3, "test", inner2, eager);
+          for (const s2 of c3.consequent ?? []) visit(s2, c3, "consequent", inner2, eager);
         }
         return;
       }
@@ -170755,9 +170770,9 @@ function analyze(program) {
         if (item.computed && item.key) walk1(item.key, scope, fnScope, item, "key");
         enterFunction(item, scope, body, "body");
       } else if (item.type === "StaticBlock") {
-        const inner = { kind: "function", parent: scope, vars: /* @__PURE__ */ new Map(), node: item };
-        scopes.set(item, inner);
-        for (const s2 of item.body ?? []) walk1(s2, inner, inner, item, "body");
+        const inner2 = { kind: "function", parent: scope, vars: /* @__PURE__ */ new Map(), node: item };
+        scopes.set(item, inner2);
+        for (const s2 of item.body ?? []) walk1(s2, inner2, inner2, item, "body");
       } else {
         if (item.computed && item.key) walk1(item.key, scope, fnScope, item, "key");
         if (item.value) walk1(item.value, scope, fnScope, item, "value");
@@ -170834,18 +170849,18 @@ function analyze(program) {
         if (node2.value) walk1(node2.value, scope, fnScope, node2, "value");
         return;
       case "StaticBlock": {
-        const inner = { kind: "function", parent: scope, vars: /* @__PURE__ */ new Map(), node: node2 };
-        scopes.set(node2, inner);
-        for (const s2 of node2.body ?? []) walk1(s2, inner, inner, node2, "body");
+        const inner2 = { kind: "function", parent: scope, vars: /* @__PURE__ */ new Map(), node: node2 };
+        scopes.set(node2, inner2);
+        for (const s2 of node2.body ?? []) walk1(s2, inner2, inner2, node2, "body");
         return;
       }
       case "VariableDeclaration":
         declareVarDecl(node2, scope, fnScope);
         return;
       case "BlockStatement": {
-        const inner = { kind: "block", parent: scope, vars: /* @__PURE__ */ new Map(), node: node2 };
-        scopes.set(node2, inner);
-        for (const s2 of node2.body ?? []) walk1(s2, inner, fnScope, node2, "body");
+        const inner2 = { kind: "block", parent: scope, vars: /* @__PURE__ */ new Map(), node: node2 };
+        scopes.set(node2, inner2);
+        for (const s2 of node2.body ?? []) walk1(s2, inner2, fnScope, node2, "body");
         return;
       }
       case "ForStatement": {
@@ -171044,7 +171059,7 @@ function analyze(program) {
   };
   const walk22 = (node2, scope, parent, key2, _grand) => {
     if (!node2 || typeof node2.type !== "string") return;
-    const inner = scopes.get(node2) ?? scope;
+    const inner2 = scopes.get(node2) ?? scope;
     switch (node2.type) {
       case "Identifier": {
         if (idToBinding.has(node2)) return;
@@ -171060,25 +171075,25 @@ function analyze(program) {
       }
       case "MemberExpression":
       case "OptionalMemberExpression": {
-        if (node2.object) walk22(node2.object, inner, node2, "object", parent);
-        if (node2.computed && node2.property) walk22(node2.property, inner, node2, "property", parent);
+        if (node2.object) walk22(node2.object, inner2, node2, "object", parent);
+        if (node2.computed && node2.property) walk22(node2.property, inner2, node2, "property", parent);
         return;
       }
       case "ObjectProperty": {
-        if (node2.computed && node2.key) walk22(node2.key, inner, node2, "key", parent);
-        if (node2.value) walk22(node2.value, inner, node2, "value", parent);
+        if (node2.computed && node2.key) walk22(node2.key, inner2, node2, "key", parent);
+        if (node2.value) walk22(node2.value, inner2, node2, "value", parent);
         return;
       }
       case "VariableDeclarator": {
-        walkPatternRefs2(node2.id, inner, node2);
-        if (node2.init) walk22(node2.init, inner, node2, "init", parent);
+        walkPatternRefs2(node2.id, inner2, node2);
+        if (node2.init) walk22(node2.init, inner2, node2, "init", parent);
         return;
       }
       case "ClassProperty":
       case "ClassPrivateProperty":
       case "PropertyDefinition":
-        if (node2.computed && node2.key) walk22(node2.key, inner, node2, "key", parent);
-        if (node2.value) walk22(node2.value, inner, node2, "value", parent);
+        if (node2.computed && node2.key) walk22(node2.key, inner2, node2, "key", parent);
+        if (node2.value) walk22(node2.value, inner2, node2, "value", parent);
         return;
       case "FunctionDeclaration":
       case "FunctionExpression":
@@ -171087,60 +171102,60 @@ function analyze(program) {
       case "ClassMethod":
       case "ClassPrivateMethod": {
         if (node2.computed && node2.key) walk22(node2.key, scope, node2, "key", parent);
-        for (const p6 of node2.params ?? []) walkPatternRefs2(p6, inner, node2);
+        for (const p6 of node2.params ?? []) walkPatternRefs2(p6, inner2, node2);
         const body = node2.body;
         if (body) {
           if (body.type === "BlockStatement") {
-            for (const s2 of body.body ?? []) walk22(s2, inner, body, "body", node2);
-          } else walk22(body, inner, node2, "body", parent);
+            for (const s2 of body.body ?? []) walk22(s2, inner2, body, "body", node2);
+          } else walk22(body, inner2, node2, "body", parent);
         }
         return;
       }
       case "ClassDeclaration":
       case "ClassExpression": {
-        if (node2.superClass) walk22(node2.superClass, inner, node2, "superClass", parent);
+        if (node2.superClass) walk22(node2.superClass, inner2, node2, "superClass", parent);
         for (const item of node2.body?.body ?? []) {
           if (!item) continue;
-          if (item.type === "ClassMethod" || item.type === "ClassPrivateMethod" || item.type === "StaticBlock") walk22(item, inner, node2, "body", parent);
+          if (item.type === "ClassMethod" || item.type === "ClassPrivateMethod" || item.type === "StaticBlock") walk22(item, inner2, node2, "body", parent);
           else {
-            if (item.computed && item.key) walk22(item.key, inner, item, "key", node2);
-            if (item.value) walk22(item.value, inner, item, "value", node2);
+            if (item.computed && item.key) walk22(item.key, inner2, item, "key", node2);
+            if (item.value) walk22(item.value, inner2, item, "value", node2);
           }
         }
         return;
       }
       case "StaticBlock": {
-        for (const s2 of node2.body ?? []) walk22(s2, inner, node2, "body", parent);
+        for (const s2 of node2.body ?? []) walk22(s2, inner2, node2, "body", parent);
         return;
       }
       case "BlockStatement": {
-        for (const s2 of node2.body ?? []) walk22(s2, inner, node2, "body", parent);
+        for (const s2 of node2.body ?? []) walk22(s2, inner2, node2, "body", parent);
         return;
       }
       case "ForStatement": {
-        if (node2.init) walk22(node2.init, inner, node2, "init", parent);
-        if (node2.test) walk22(node2.test, inner, node2, "test", parent);
-        if (node2.update) walk22(node2.update, inner, node2, "update", parent);
-        if (node2.body) walk22(node2.body, inner, node2, "body", parent);
+        if (node2.init) walk22(node2.init, inner2, node2, "init", parent);
+        if (node2.test) walk22(node2.test, inner2, node2, "test", parent);
+        if (node2.update) walk22(node2.update, inner2, node2, "update", parent);
+        if (node2.body) walk22(node2.body, inner2, node2, "body", parent);
         return;
       }
       case "ForInStatement":
       case "ForOfStatement": {
         if (node2.right) walk22(node2.right, scope, node2, "right", parent);
-        if (node2.left) walk22(node2.left, inner, node2, "left", parent);
-        if (node2.body) walk22(node2.body, inner, node2, "body", parent);
+        if (node2.left) walk22(node2.left, inner2, node2, "left", parent);
+        if (node2.body) walk22(node2.body, inner2, node2, "body", parent);
         return;
       }
       case "CatchClause": {
-        if (node2.param) walkPatternRefs2(node2.param, inner, node2);
-        if (node2.body) walk22(node2.body, inner, node2, "body", parent);
+        if (node2.param) walkPatternRefs2(node2.param, inner2, node2);
+        if (node2.body) walk22(node2.body, inner2, node2, "body", parent);
         return;
       }
       case "SwitchStatement": {
         if (node2.discriminant) walk22(node2.discriminant, scope, node2, "discriminant", parent);
         for (const c3 of node2.cases ?? []) {
-          if (c3.test) walk22(c3.test, inner, c3, "test", node2);
-          for (const s2 of c3.consequent ?? []) walk22(s2, inner, c3, "consequent", node2);
+          if (c3.test) walk22(c3.test, inner2, c3, "test", node2);
+          for (const s2 of c3.consequent ?? []) walk22(s2, inner2, c3, "consequent", node2);
         }
         return;
       }
@@ -171149,14 +171164,14 @@ function analyze(program) {
         return;
       case "ExportNamedDeclaration": {
         if (node2.declaration) {
-          walk22(node2.declaration, inner, node2, "declaration", parent);
+          walk22(node2.declaration, inner2, node2, "declaration", parent);
           return;
         }
         if (node2.source) return;
         for (const sp of node2.specifiers ?? []) {
           if (sp?.type !== "ExportSpecifier") continue;
           if (sp.local?.type !== "Identifier") continue;
-          const b2 = resolveName2(String(sp.local.name), inner);
+          const b2 = resolveName2(String(sp.local.name), inner2);
           if (!b2) continue;
           const exportedName = sp.exported?.type === "Identifier" ? String(sp.exported.name) : sp.exported?.type === "StringLiteral" ? String(sp.exported.value) : String(sp.local.name);
           b2.exportSpecs.push({ spec: sp, localNode: sp.local, exportedName });
@@ -171167,24 +171182,24 @@ function analyze(program) {
       }
       case "ExportDefaultDeclaration": {
         if (node2.declaration?.type === "FunctionDeclaration" || node2.declaration?.type === "ClassDeclaration") {
-          walk22(node2.declaration, inner, node2, "declaration", parent);
+          walk22(node2.declaration, inner2, node2, "declaration", parent);
         } else if (node2.declaration) {
-          walk22(node2.declaration, inner, node2, "declaration", parent);
+          walk22(node2.declaration, inner2, node2, "declaration", parent);
         }
         return;
       }
       case "AssignmentExpression": {
-        walk22(node2.left, inner, node2, "left", parent);
-        if (node2.right) walk22(node2.right, inner, node2, "right", parent);
+        walk22(node2.left, inner2, node2, "left", parent);
+        if (node2.right) walk22(node2.right, inner2, node2, "right", parent);
         const left = node2.left;
         if (left?.type === "MemberExpression" && !left.computed && left.property?.type === "Identifier") {
           const prop = String(left.property.name);
           if (left.object?.type === "Identifier") {
-            const target2 = resolveName2(String(left.object.name), inner);
+            const target2 = resolveName2(String(left.object.name), inner2);
             if (target2) target2.usage.directPropWrites++;
           }
           if (node2.right?.type === "Identifier") {
-            const b2 = resolveName2(String(node2.right.name), inner);
+            const b2 = resolveName2(String(node2.right.name), inner2);
             if (b2 && prop) b2.propertyAssigns.push(prop);
           }
         }
@@ -171192,7 +171207,7 @@ function analyze(program) {
       }
       case "ImportExpression": {
         if (node2.source?.type === "StringLiteral") dynamicImports.push(String(node2.source.value));
-        if (node2.source) walk22(node2.source, inner, node2, "source", parent);
+        if (node2.source) walk22(node2.source, inner2, node2, "source", parent);
         return;
       }
       case "CallExpression":
@@ -171203,13 +171218,13 @@ function analyze(program) {
           const a0 = node2.arguments?.[0];
           if (a0?.type === "StringLiteral") dynamicImports.push(String(a0.value));
         }
-        if (callee) walk22(callee, inner, node2, "callee", parent);
+        if (callee) walk22(callee, inner2, node2, "callee", parent);
         const args = node2.arguments ?? [];
         for (let i2 = 0; i2 < args.length; i2++) {
           const arg = args[i2];
-          walk22(arg, inner, node2, "arguments", parent);
+          walk22(arg, inner2, node2, "arguments", parent);
           if (arg?.type === "Identifier") {
-            const b2 = resolveName2(String(arg.name), inner);
+            const b2 = resolveName2(String(arg.name), inner2);
             if (b2) {
               const calleeName = callee?.type === "Identifier" ? String(callee.name) : callee?.type === "MemberExpression" && !callee.computed && callee.property?.type === "Identifier" ? String(callee.property.name) : "";
               if (i2 === 1 && /^(addEventListener|on|once|addListener)$/.test(calleeName)) {
@@ -171228,25 +171243,25 @@ function analyze(program) {
       case "ObjectExpression": {
         for (const prop of node2.properties ?? []) {
           if (!prop) continue;
-          if (prop.type === "SpreadElement") walk22(prop.argument, inner, prop, "argument", node2);
+          if (prop.type === "SpreadElement") walk22(prop.argument, inner2, prop, "argument", node2);
           else if (prop.type === "ObjectProperty") {
-            if (prop.computed && prop.key) walk22(prop.key, inner, prop, "key", node2);
+            if (prop.computed && prop.key) walk22(prop.key, inner2, prop, "key", node2);
             if (prop.value) {
-              walk22(prop.value, inner, prop, "value", node2);
+              walk22(prop.value, inner2, prop, "value", node2);
               if (prop.value?.type === "Identifier") {
-                const b2 = resolveName2(String(prop.value.name), inner);
+                const b2 = resolveName2(String(prop.value.name), inner2);
                 const keyName3 = prop.key?.type === "Identifier" ? String(prop.key.name) : prop.key?.type === "StringLiteral" ? String(prop.key.value) : "";
                 if (b2 && keyName3 && /^[A-Za-z_$][\w$]{3,40}$/.test(keyName3)) b2.registryKeys.push(keyName3);
               }
             }
           } else if (prop.type === "ObjectMethod") {
-            walk22(prop, inner, node2, "properties", parent);
+            walk22(prop, inner2, node2, "properties", parent);
           }
         }
         return;
       }
       case "LabeledStatement":
-        if (node2.body) walk22(node2.body, inner, node2, "body", parent);
+        if (node2.body) walk22(node2.body, inner2, node2, "body", parent);
         return;
       case "BreakStatement":
       case "ContinueStatement":
@@ -171259,8 +171274,8 @@ function analyze(program) {
         for (const k5 of childKeys3(node2)) {
           const v2 = node2[k5];
           if (Array.isArray(v2)) {
-            for (const c3 of v2) if (c3 && typeof c3.type === "string") walk22(c3, inner, node2, k5, parent);
-          } else if (v2 && typeof v2.type === "string") walk22(v2, inner, node2, k5, parent);
+            for (const c3 of v2) if (c3 && typeof c3.type === "string") walk22(c3, inner2, node2, k5, parent);
+          } else if (v2 && typeof v2.type === "string") walk22(v2, inner2, node2, k5, parent);
         }
       }
     }
@@ -171513,10 +171528,10 @@ function callbackParamEvidence(fn6, paramIndex, analysis) {
       if (role) return { name: role, why: `.${prop}(\u2026) callback parameter`, source: "array-callback" };
     }
     if ((prop === "forEach" || prop === "map") && obj?.type === "CallExpression") {
-      const inner = callNameOf(obj.callee);
-      if (inner.objName === "Object" && OBJECT_ITER_ROLES[inner.prop] && paramIndex === 0) {
-        const role = OBJECT_ITER_ROLES[inner.prop];
-        return { name: role, why: `Object.${inner.prop}(\u2026).${prop}(\u2026) callback parameter`, source: "array-callback" };
+      const inner2 = callNameOf(obj.callee);
+      if (inner2.objName === "Object" && OBJECT_ITER_ROLES[inner2.prop] && paramIndex === 0) {
+        const role = OBJECT_ITER_ROLES[inner2.prop];
+        return { name: role, why: `Object.${inner2.prop}(\u2026).${prop}(\u2026) callback parameter`, source: "array-callback" };
       }
     }
     if (prop === "from" && objName === "Array" && argIndex === 1) {
@@ -173255,16 +173270,16 @@ function parseHtmlTree(html) {
       j2++;
     }
     if (j2 >= n2) break;
-    const inner = html.slice(i2 + 1, j2);
-    const nameMatch = /^([a-zA-Z][\w:-]*)/.exec(inner);
+    const inner2 = html.slice(i2 + 1, j2);
+    const nameMatch = /^([a-zA-Z][\w:-]*)/.exec(inner2);
     if (!nameMatch) {
       line2 += countTo(i2, j2 + 1);
       i2 = j2 + 1;
       continue;
     }
     const tag3 = nameMatch[1].toLowerCase();
-    const selfClose = inner.trimEnd().endsWith("/") || VOID_TAGS.has(tag3);
-    const node2 = { tag: tag3, attrs: parseAttrs(inner.slice(nameMatch[0].length)), children: [], parent: stack[stack.length - 1], text: "", line: line2 };
+    const selfClose = inner2.trimEnd().endsWith("/") || VOID_TAGS.has(tag3);
+    const node2 = { tag: tag3, attrs: parseAttrs(inner2.slice(nameMatch[0].length)), children: [], parent: stack[stack.length - 1], text: "", line: line2 };
     stack[stack.length - 1].children.push(node2);
     const tagEnd = j2 + 1;
     line2 += countTo(i2, tagEnd);
@@ -175289,11 +175304,11 @@ function collectUnshadowedRefs(program, candidates, out) {
       return;
     }
     if (node2.type === "FunctionDeclaration" || node2.type === "FunctionExpression" || node2.type === "ArrowFunctionExpression") {
-      const inner = new Set(shadow2);
-      if (node2.type !== "ArrowFunctionExpression" && node2.id?.name) inner.add(String(node2.id.name));
-      for (const p6 of node2.params ?? []) patternNames4(p6, inner);
-      if (node2.body?.type === "BlockStatement") collectVarNames3(node2.body, inner);
-      if (node2.body) visit(node2.body, node2, "body", inner);
+      const inner2 = new Set(shadow2);
+      if (node2.type !== "ArrowFunctionExpression" && node2.id?.name) inner2.add(String(node2.id.name));
+      for (const p6 of node2.params ?? []) patternNames4(p6, inner2);
+      if (node2.body?.type === "BlockStatement") collectVarNames3(node2.body, inner2);
+      if (node2.body) visit(node2.body, node2, "body", inner2);
       return;
     }
     if (node2.type === "BlockStatement") {
@@ -175303,36 +175318,36 @@ function collectUnshadowedRefs(program, candidates, out) {
       return;
     }
     if (node2.type === "SwitchStatement") {
-      const inner = new Set(shadow2);
-      for (const c3 of node2.cases ?? []) collectLexicalNames3(c3.consequent, inner);
+      const inner2 = new Set(shadow2);
+      for (const c3 of node2.cases ?? []) collectLexicalNames3(c3.consequent, inner2);
       visit(node2.discriminant, node2, "discriminant", shadow2);
       for (const c3 of node2.cases ?? []) {
-        if (c3.test) visit(c3.test, c3, "test", inner);
-        for (const s2 of c3.consequent ?? []) visit(s2, c3, "consequent", inner);
+        if (c3.test) visit(c3.test, c3, "test", inner2);
+        for (const s2 of c3.consequent ?? []) visit(s2, c3, "consequent", inner2);
       }
       return;
     }
     if (node2.type === "CatchClause") {
-      const inner = new Set(shadow2);
-      patternNames4(node2.param, inner);
-      if (node2.body) visit(node2.body, node2, "body", inner);
+      const inner2 = new Set(shadow2);
+      patternNames4(node2.param, inner2);
+      if (node2.body) visit(node2.body, node2, "body", inner2);
       return;
     }
     if (node2.type === "ForStatement") {
-      const inner = new Set(shadow2);
-      if (node2.init?.type === "VariableDeclaration") for (const d2 of node2.init.declarations ?? []) patternNames4(d2.id, inner);
+      const inner2 = new Set(shadow2);
+      if (node2.init?.type === "VariableDeclaration") for (const d2 of node2.init.declarations ?? []) patternNames4(d2.id, inner2);
       for (const k5 of ["init", "test", "update", "body"]) {
         const v2 = node2[k5];
-        if (v2 && typeof v2.type === "string") visit(v2, node2, k5, inner);
+        if (v2 && typeof v2.type === "string") visit(v2, node2, k5, inner2);
       }
       return;
     }
     if (node2.type === "ForInStatement" || node2.type === "ForOfStatement") {
-      const inner = new Set(shadow2);
-      if (node2.left?.type === "VariableDeclaration") for (const d2 of node2.left.declarations ?? []) patternNames4(d2.id, inner);
+      const inner2 = new Set(shadow2);
+      if (node2.left?.type === "VariableDeclaration") for (const d2 of node2.left.declarations ?? []) patternNames4(d2.id, inner2);
       if (node2.right) visit(node2.right, node2, "right", shadow2);
-      if (node2.left) visit(node2.left, node2, "left", inner);
-      if (node2.body) visit(node2.body, node2, "body", inner);
+      if (node2.left) visit(node2.left, node2, "left", inner2);
+      if (node2.body) visit(node2.body, node2, "body", inner2);
       return;
     }
     if (node2.type === "VariableDeclarator") {
@@ -182033,9 +182048,9 @@ function numericLiterals(code) {
     const n2 = node2;
     if (typeof n2.type !== "string") return;
     if (n2.type === "UnaryExpression" && n2.operator === "-" && n2.argument?.type === "NumericLiteral") {
-      const inner = n2.argument;
+      const inner2 = n2.argument;
       seen.add(n2.argument);
-      out.push({ value: -Math.abs(inner.value), line: n2.loc?.start.line ?? inner.loc?.start.line ?? 0 });
+      out.push({ value: -Math.abs(inner2.value), line: n2.loc?.start.line ?? inner2.loc?.start.line ?? 0 });
       return;
     }
     if (n2.type === "NumericLiteral" && !seen.has(n2)) {
@@ -183932,12 +183947,12 @@ function freeNames(node2, seed = []) {
       case "ClassPrivateProperty": {
         if (n2.computed) read2(n2.key, scope);
         if (n2.type === "ObjectMethod" || n2.type === "ClassMethod" || n2.type === "ClassPrivateMethod") {
-          const inner = new Set(scope);
-          for (const name of boundNames(n2.key)) inner.add(name);
-          for (const p6 of n2.params ?? []) for (const name of boundNames(p6)) inner.add(name);
-          inner.add("arguments");
-          for (const name of hoistedVars(n2.body)) inner.add(name);
-          read2(n2.body, inner);
+          const inner2 = new Set(scope);
+          for (const name of boundNames(n2.key)) inner2.add(name);
+          for (const p6 of n2.params ?? []) for (const name of boundNames(p6)) inner2.add(name);
+          inner2.add("arguments");
+          for (const name of hoistedVars(n2.body)) inner2.add(name);
+          read2(n2.body, inner2);
         } else {
           if (n2.value) read2(n2.value, scope);
         }
@@ -183946,21 +183961,21 @@ function freeNames(node2, seed = []) {
       case "FunctionDeclaration":
       case "FunctionExpression":
       case "ArrowFunctionExpression": {
-        const inner = new Set(scope);
-        if (n2.id) inner.add(n2.id.name);
-        for (const p6 of n2.params ?? []) for (const name of boundNames(p6)) inner.add(name);
-        if (n2.type !== "ArrowFunctionExpression") inner.add("arguments");
-        for (const name of hoistedVars(n2.body)) inner.add(name);
-        if (n2.body?.type === "BlockStatement") read2(n2.body, inner);
-        else read2(n2.body, inner);
+        const inner2 = new Set(scope);
+        if (n2.id) inner2.add(n2.id.name);
+        for (const p6 of n2.params ?? []) for (const name of boundNames(p6)) inner2.add(name);
+        if (n2.type !== "ArrowFunctionExpression") inner2.add("arguments");
+        for (const name of hoistedVars(n2.body)) inner2.add(name);
+        if (n2.body?.type === "BlockStatement") read2(n2.body, inner2);
+        else read2(n2.body, inner2);
         return;
       }
       case "ClassDeclaration":
       case "ClassExpression": {
-        const inner = new Set(scope);
-        if (n2.id) inner.add(n2.id.name);
+        const inner2 = new Set(scope);
+        if (n2.id) inner2.add(n2.id.name);
         if (n2.superClass) read2(n2.superClass, scope);
-        read2(n2.body, inner);
+        read2(n2.body, inner2);
         return;
       }
       case "VariableDeclaration": {
@@ -183969,41 +183984,41 @@ function freeNames(node2, seed = []) {
         return;
       }
       case "BlockStatement": {
-        const inner = new Set(scope);
+        const inner2 = new Set(scope);
         for (const s2 of n2.body ?? []) {
-          if (s2.type === "VariableDeclaration" && s2.kind !== "var") for (const d2 of s2.declarations ?? []) for (const name of boundNames(d2.id)) inner.add(name);
-          if (s2.type === "FunctionDeclaration" && s2.id?.name) inner.add(s2.id.name);
+          if (s2.type === "VariableDeclaration" && s2.kind !== "var") for (const d2 of s2.declarations ?? []) for (const name of boundNames(d2.id)) inner2.add(name);
+          if (s2.type === "FunctionDeclaration" && s2.id?.name) inner2.add(s2.id.name);
         }
-        for (const s2 of n2.body ?? []) read2(s2, inner);
+        for (const s2 of n2.body ?? []) read2(s2, inner2);
         return;
       }
       case "SwitchStatement": {
         read2(n2.discriminant, scope);
-        const inner = new Set(scope);
-        for (const c3 of n2.cases ?? []) read2(c3, inner);
+        const inner2 = new Set(scope);
+        for (const c3 of n2.cases ?? []) read2(c3, inner2);
         return;
       }
       case "CatchClause": {
-        const inner = new Set(scope);
-        for (const name of boundNames(n2.param)) inner.add(name);
-        read2(n2.body, inner);
+        const inner2 = new Set(scope);
+        for (const name of boundNames(n2.param)) inner2.add(name);
+        read2(n2.body, inner2);
         return;
       }
       case "ForStatement": {
-        const inner = new Set(scope);
-        if (n2.init) read2(n2.init, inner);
-        if (n2.test) read2(n2.test, inner);
-        if (n2.update) read2(n2.update, inner);
-        read2(n2.body, inner);
+        const inner2 = new Set(scope);
+        if (n2.init) read2(n2.init, inner2);
+        if (n2.test) read2(n2.test, inner2);
+        if (n2.update) read2(n2.update, inner2);
+        read2(n2.body, inner2);
         return;
       }
       case "ForInStatement":
       case "ForOfStatement": {
-        const inner = new Set(scope);
+        const inner2 = new Set(scope);
         read2(n2.right, scope);
-        if (n2.left?.type === "VariableDeclaration") read2(n2.left, inner);
+        if (n2.left?.type === "VariableDeclaration") read2(n2.left, inner2);
         else read2(n2.left, scope);
-        read2(n2.body, inner);
+        read2(n2.body, inner2);
         return;
       }
       case "LabeledStatement":
@@ -185540,7 +185555,7 @@ var lightning;
 async function loadLightningcss() {
   if (lightning !== void 0) return lightning;
   try {
-    const m2 = await import("lightningcss");
+    const m2 = await Promise.resolve().then(() => (init_lightningcss(), lightningcss_exports));
     lightning = typeof m2.transform === "function" ? { transform: m2.transform } : null;
   } catch {
     lightning = null;
@@ -186656,8 +186671,8 @@ function closureOf(index, singleton, candidates, limits) {
           if (decls.length > limits.maxDecls) break;
           if (res.decl.kind === "class") {
             const node2 = classNodeOf(res.decl);
-            const inner = classMembers(node2);
-            if (node2) queue.push({ name: res.decl.name, node: node2, seed: [res.decl.name, ...inner.fields] });
+            const inner2 = classMembers(node2);
+            if (node2) queue.push({ name: res.decl.name, node: node2, seed: [res.decl.name, ...inner2.fields] });
           } else {
             const stmt = declNodeOf(res.decl);
             if (stmt) queue.push({ name: res.decl.name, node: stmt, seed: [res.decl.name, ...declaredNames2(stmt)] });
@@ -200535,10 +200550,10 @@ async function runInputScript(page, steps, opts) {
         await page.evaluate(() => {
           const de2 = document.documentElement;
           const body = document.body;
-          const inner = window.innerHeight;
-          const height = Math.max(de2?.scrollHeight ?? 0, body?.scrollHeight ?? 0, inner);
+          const inner2 = window.innerHeight;
+          const height = Math.max(de2?.scrollHeight ?? 0, body?.scrollHeight ?? 0, inner2);
           const scrolled = Math.max(window.scrollY, de2?.scrollTop ?? 0, body?.scrollTop ?? 0);
-          return { scrollY: Math.round(scrolled), max: Math.max(0, Math.round(height - inner)), innerHeight: Math.round(inner) };
+          return { scrollY: Math.round(scrolled), max: Math.max(0, Math.round(height - inner2)), innerHeight: Math.round(inner2) };
         }).catch(() => null) ?? { scrollY: 0, max: 0, innerHeight: viewport.height }
       );
       if (opts.shot !== false) pngs.push(await page.screenshot({ type: "png", timeout: 3e4 }).catch(() => null));
@@ -211784,7 +211799,7 @@ function createHostedHandler(o2 = {}) {
     },
     { onerror: (e6) => console.error(`dea hosted: ${e6.message}`) }
   );
-  return async function handle2(request) {
+  return async function handle(request) {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     const path = new URL(request.url).pathname;
     if (request.method === "GET" && (path === "/health" || path.endsWith("/health")))
@@ -211807,10 +211822,11 @@ function createHostedHandler(o2 = {}) {
   };
 }
 
-// src/entry.ts
+// src/hosted.ts
 var VERSION2 = "0.2.0";
 var TOOLS = 26;
 var BUILD = "dea@73607c061848";
+if (!process.env.DEA_HOME) process.env.DEA_HOME = "/tmp/dea";
 var CORS2 = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
@@ -211818,18 +211834,80 @@ var CORS2 = {
   "access-control-expose-headers": "Mcp-Session-Id, Mcp-Protocol-Version",
   "access-control-max-age": "86400"
 };
-var handle;
-var hosted = () => handle ??= createHostedHandler();
-function sendJson(res, status, body, head = false) {
-  const buf = Buffer.from(`${JSON.stringify(body)}
-`);
-  res.statusCode = status;
-  for (const [k5, v2] of Object.entries(CORS2)) res.setHeader(k5, v2);
-  res.setHeader("content-type", "application/json; charset=utf-8");
-  res.setHeader("content-length", String(buf.length));
-  res.setHeader("cache-control", "no-store");
-  res.end(head ? void 0 : buf);
+var sha256Hex3 = (s2) => (0, import_node_crypto21.createHash)("sha256").update(s2).digest("hex");
+var RUNTIME_TOKEN = process.env.DEA_HTTP_TOKEN?.trim() ?? "";
+var EXPECTED = RUNTIME_TOKEN ? sha256Hex3(RUNTIME_TOKEN) : "fc826fad4a3fda94791d7017ede153cbd43ca80d572c7d5c1c52d205cda70fe3".trim().toLowerCase();
+var inner;
+var hosted = () => inner ??= createHostedHandler({ requireAuth: false });
+function corsHeaders(extra = {}) {
+  return { ...CORS2, ...extra };
 }
+function jsonResponse(status, body) {
+  return new Response(`${JSON.stringify(body)}
+`, {
+    status,
+    headers: corsHeaders({ "content-type": "application/json; charset=utf-8", "cache-control": "no-store" })
+  });
+}
+function preflight() {
+  return new Response(null, { status: 204, headers: CORS2 });
+}
+function healthBody() {
+  return {
+    ok: true,
+    name: "dea",
+    version: VERSION2,
+    transport: "streamable-http",
+    hosted: true,
+    auth: "bearer",
+    tools: TOOLS,
+    build: BUILD,
+    endpoint: "/mcp",
+    usage: 'POST /mcp (Streamable HTTP) with "Authorization: Bearer <token>"',
+    note: "Offline tools run here; browser tools need a Chromium host \u2014 run DEA locally for those."
+  };
+}
+function bearerOk2(header) {
+  if (!EXPECTED) return false;
+  const m2 = /^Bearer\s+(\S+)\s*$/i.exec(header ?? "");
+  if (!m2) return false;
+  const got = Buffer.from(sha256Hex3(m2[1]), "hex");
+  const want = Buffer.from(EXPECTED, "hex");
+  return got.length === want.length && (0, import_node_crypto21.timingSafeEqual)(got, want);
+}
+async function handleFetch(request) {
+  const method = request.method.toUpperCase();
+  if (method === "OPTIONS") return preflight();
+  const url3 = new URL(request.url);
+  if (method === "GET" || method === "HEAD") {
+    if (url3.pathname === "/" || url3.pathname.endsWith("/health") || !request.headers.get("authorization")) {
+      const body2 = `${JSON.stringify(healthBody())}
+`;
+      return new Response(method === "HEAD" ? null : body2, {
+        status: 200,
+        headers: corsHeaders({ "content-type": "application/json; charset=utf-8", "cache-control": "no-store" })
+      });
+    }
+  }
+  if (!EXPECTED || !bearerOk2(request.headers.get("authorization"))) {
+    return jsonResponse(401, { error: "unauthorized", message: 'DEA needs "Authorization: Bearer <token>".' });
+  }
+  const body = method === "GET" || method === "HEAD" ? void 0 : Buffer.from(await request.arrayBuffer());
+  const target2 = new URL(url3.toString());
+  target2.pathname = "/mcp";
+  target2.search = "";
+  const forwarded = new Request(target2.toString(), {
+    method,
+    headers: request.headers,
+    body: body && body.length ? new Uint8Array(body) : void 0
+  });
+  const response = await hosted()(forwarded);
+  const headers = new Headers(response.headers);
+  for (const [k5, v2] of Object.entries(CORS2)) if (!headers.has(k5)) headers.set(k5, v2);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+// src/entry.ts
 async function readBody(req) {
   const chunks = [];
   for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
@@ -211844,38 +211922,15 @@ async function handler(req, res) {
   const method = (req.method ?? "GET").toUpperCase();
   try {
     if (method === "OPTIONS") {
-      res.statusCode = 204;
+      const p6 = preflight();
+      res.statusCode = p6.status;
       for (const [k5, v2] of Object.entries(CORS2)) res.setHeader(k5, v2);
       res.end();
       return;
     }
-    const host = String(req.headers["x-forwarded-host"] ?? req.headers.host ?? "dea-mcp-hosted.vercel.app");
+    const host = String(req.headers["x-forwarded-host"] ?? req.headers.host ?? "dea-mcp-hosted.netlify.app");
     const proto = String(req.headers["x-forwarded-proto"] ?? "https");
     const incoming = new URL(req.url ?? "/", `${proto}://${host}`);
-    if (method === "GET" || method === "HEAD") {
-      const path = incoming.pathname;
-      if (path === "/" || path.endsWith("/health") || !req.headers.authorization) {
-        sendJson(
-          res,
-          200,
-          {
-            ok: true,
-            name: "dea",
-            version: VERSION2,
-            transport: "streamable-http",
-            hosted: true,
-            auth: "bearer",
-            tools: TOOLS,
-            build: BUILD,
-            endpoint: "/mcp",
-            usage: 'POST /mcp (Streamable HTTP) with "Authorization: Bearer <token>"',
-            note: "Offline tools run here; browser tools need a Chromium host \u2014 run DEA locally for those."
-          },
-          method === "HEAD"
-        );
-        return;
-      }
-    }
     const headers = new Headers();
     for (const [k5, v2] of Object.entries(req.headers)) {
       if (v2 === void 0) continue;
@@ -211883,11 +211938,8 @@ async function handler(req, res) {
       else headers.set(k5, String(v2));
     }
     const body = method === "GET" || method === "HEAD" ? void 0 : await readBody(req);
-    const target2 = new URL(incoming.toString());
-    target2.pathname = "/mcp";
-    target2.search = "";
-    const request = new Request(target2.toString(), { method, headers, body: body ? new Uint8Array(body) : void 0 });
-    const response = await hosted()(request);
+    const request = new Request(incoming.toString(), { method, headers, body: body ? new Uint8Array(body) : void 0 });
+    const response = await handleFetch(request);
     res.statusCode = response.status;
     response.headers.forEach((value, key2) => {
       if (key2 === "content-encoding" || key2 === "content-length" || key2 === "transfer-encoding" || key2 === "connection" || key2 === "keep-alive") return;
@@ -211898,8 +211950,15 @@ async function handler(req, res) {
     res.end(out);
   } catch (err) {
     console.error("dea-mcp-hosted error:", err);
-    if (!res.headersSent) sendJson(res, 500, { error: "internal_error", message: err?.message ?? String(err) });
-    else res.end();
+    if (!res.headersSent) {
+      const payload = Buffer.from(`${JSON.stringify({ error: "internal_error", message: err?.message ?? String(err) })}
+`);
+      res.statusCode = 500;
+      for (const [k5, v2] of Object.entries(CORS2)) res.setHeader(k5, v2);
+      res.setHeader("content-type", "application/json; charset=utf-8");
+      res.setHeader("content-length", String(payload.length));
+      res.end(payload);
+    } else res.end();
   }
 }
 
