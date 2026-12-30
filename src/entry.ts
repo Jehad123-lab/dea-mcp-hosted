@@ -2,7 +2,7 @@
 // scripts/build.mjs bundles this file together with dea-src/packages/mcp/src/serverless.ts
 // into api/mcp.js (one self-contained CommonJS file, no node_modules needed at runtime).
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { createHostedHandler } from '../../dea-src/packages/mcp/src/serverless.ts';
+import { createHostedHandler } from '../dea-src/packages/mcp/src/serverless.ts';
 
 const VERSION = '0.2.0';
 const TOOLS = 26;

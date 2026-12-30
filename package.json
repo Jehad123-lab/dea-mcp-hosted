@@ -4,6 +4,6 @@
   "private": true,
   "description": "Hosted (serverless) DEA MCP endpoint: Jehad123-lab/dea's 26-tool MCP server bundled for Vercel Functions with bearer auth. api/mcp.js is built by GitHub Actions from dea main.",
   "engines": {
-    "node": "22.x"
+    "node": ">=22"
   }
 }
