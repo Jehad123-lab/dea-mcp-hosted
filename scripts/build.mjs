@@ -90,7 +90,7 @@ const targets = [
     outfile: resolve(root, 'netlify/functions/mcp.mjs'),
     format: 'esm',
     banner:
-      "/* DEA MCP hosted bundle (Netlify Functions v2) — built from Jehad123-lab/dea by .github/workflows/build.yml. Do not edit by hand. */\nimport { createRequire as __deaCreateRequire } from 'node:module';\nconst require = __deaCreateRequire(import.meta.url);",
+      "/* DEA MCP hosted bundle (Netlify Functions v2) — built from Jehad123-lab/dea by .github/workflows/build.yml. Do not edit by hand. */\nimport { createRequire as __deaCreateRequire } from 'node:module';\nconst require = __deaCreateRequire(typeof __filename === 'string' ? __filename : import.meta.url);",
   },
 ];
 
