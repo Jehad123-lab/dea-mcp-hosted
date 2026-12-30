@@ -1,0 +1,104 @@
+name: build-hosted-bundle
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - '.github/workflows/build.yml'
+      - 'vercel.json'
+      - 'package.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-hosted
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      dea_sha: ${{ steps.info.outputs.dea_sha }}
+      build: ${{ steps.info.outputs.build }}
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Checkout dea main
+        uses: actions/checkout@v4
+        with:
+          repository: Jehad123-lab/dea
+          ref: main
+          path: dea-src
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.16.1
+
+      - name: Install dea dependencies (no browser download)
+        working-directory: dea-src
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: pnpm install --frozen-lockfile
+
+      - name: Install esbuild
+        run: npm install --no-save --no-package-lock esbuild@0.27.7
+
+      - name: Build api/mcp.js from dea main
+        run: node scripts/build.mjs
+
+      - name: Smoke test bundle over local HTTP
+        run: node scripts/smoke.mjs
+
+      - name: Record build info
+        id: info
+        run: |
+          echo "dea_sha=$(node -p "require('./build-info.json').deaSha")" >> "$GITHUB_OUTPUT"
+          echo "build=$(node -p "require('./build-info.json').build")" >> "$GITHUB_OUTPUT"
+          ls -la api/mcp.js
+          cat build-info.json
+
+      - name: Commit bundle if changed
+        id: commit
+        run: |
+          git config user.name "dea-mcp-hosted bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add api/mcp.js build-info.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "bundle unchanged"
+          else
+            git commit -m "build: bundle ${{ steps.info.outputs.build }}"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  verify:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Verify the deployed public endpoint
+        env:
+          DEA_URL: ${{ vars.DEA_URL || 'https://dea-mcp-hosted.vercel.app' }}
+          DEA_HTTP_TOKEN: ${{ secrets.DEA_HTTP_TOKEN }}
+          EXPECT_BUILD: ${{ needs.build.outputs.build }}
+        run: node scripts/verify-public.mjs
