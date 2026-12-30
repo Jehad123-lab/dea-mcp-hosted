@@ -89,7 +89,8 @@ const targets = [
     entry: resolve(root, 'src/entry-netlify.ts'),
     outfile: resolve(root, 'netlify/functions/mcp.mjs'),
     format: 'esm',
-    banner: '/* DEA MCP hosted bundle (Netlify Functions v2) — built from Jehad123-lab/dea by .github/workflows/build.yml. Do not edit by hand. */',
+    banner:
+      "/* DEA MCP hosted bundle (Netlify Functions v2) — built from Jehad123-lab/dea by .github/workflows/build.yml. Do not edit by hand. */\nimport { createRequire as __deaCreateRequire } from 'node:module';\nconst require = __deaCreateRequire(import.meta.url);",
   },
 ];
 
